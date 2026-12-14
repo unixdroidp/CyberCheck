@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberCheck – Free Password Breach Checker, Phishing Link Scanner & Hash Verifier | UnixDroid</title>
+<meta name="description" content="Free, open-source cybersecurity toolkit. Check if your password was leaked in a data breach, scan links for phishing, verify file hashes (SHA-256), identify hash types and analyze email headers for spoofing. 100% in your browser.">
+<meta name="keywords" content="password breach checker, have i been pwned, phishing link checker, scam url scanner, sha256 checksum verify, hash identifier, email header analyzer, spf dkim dmarc check, cyber security tools, ethical hacking, unixdroid">
+<meta name="author" content="Pushpendra Vishwakarma (UnixDroid)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://unixdroidp.github.io/CyberCheck/">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyberCheck – Free Open-Source Cybersecurity Toolkit">
+<meta property="og:description" content="Password breach check, phishing link scanner, file hash verifier and email header analyzer. Runs in your browser. Free & open source by UnixDroid.">
+<meta property="og:url" content="https://unixdroidp.github.io/CyberCheck/">
+<meta property="og:site_name" content="UnixDroid">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CyberCheck – Free Cybersecurity Toolkit by UnixDroid">
+<meta name="twitter:description" content="Check leaked passwords, scan phishing links, verify downloads. Free & open source.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z' fill='%23ff2d3d'/%3E%3Cpath d='m22 32 7 7 14-15' stroke='%23fff' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CyberCheck",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Web, Windows, macOS, Linux, Android (Termux)",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Free open-source cybersecurity toolkit: password breach checker, phishing URL scanner, file hash verifier, hash identifier, website security header checker and email header analyzer.",
+  "url": "https://unixdroidp.github.io/CyberCheck/",
+  "downloadUrl": "https://github.com/unixdroidp/CyberCheck",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {"@type": "Person", "name": "Pushpendra Vishwakarma", "url": "https://github.com/unixdroidp",
+             "sameAs": ["https://unixdroid.com", "https://instagram.com/unixdroid.in", "https://www.youtube.com/c/unixdroid",
+                        "https://www.linkedin.com/in/pushpendra-vishwakarma-0a33a6221/"]}
+}
+</script>
+<style>
+  :root{--bg:#0b0b0d;--panel:#141418;--line:#26262d;--text:#ececf1;--muted:#9a9aa6;--red:#ff2d3d;--green:#22c55e;--yellow:#f5b70a;--mono:ui-monospace,"JetBrains Mono",Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--red)}
+  header{border-bottom:1px solid var(--line);padding:28px 20px 22px;text-align:center;background:radial-gradient(ellipse at top,#2a0a0e 0,transparent 70%)}
+  header h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:-.5px}
+  header h1 span{color:var(--red)}
+  header p{margin:8px auto 0;max-width:680px;color:var(--muted)}
+  .badges{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{font:12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+  main{max-width:900px;margin:0 auto;padding:20px}
+  nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  nav button{flex:1 1 120px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;cursor:pointer}
+  nav button[aria-selected=true]{border-color:var(--red);background:#22090c}
+  section.tool{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  section.tool.active{display:block}
+  h2{margin:0 0 4px;font-size:22px}
+  .lead{color:var(--muted);margin:0 0 16px;font-size:15px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  input[type=text],input[type=password],textarea{width:100%;background:#0e0e11;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px var(--mono)}
+  textarea{min-height:170px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;margin-top:12px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .out{margin-top:16px;font-size:15px}
+  .meter{height:10px;background:#0e0e11;border-radius:99px;overflow:hidden;margin:8px 0}
+  .meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+  .pill{display:inline-block;padding:3px 10px;border-radius:99px;font:600 13px var(--mono)}
+  .HIGH,.FAIL,.bad{background:#3a0d12;color:#ff6b77}.MEDIUM,.WARN,.mid{background:#3a2c05;color:var(--yellow)}.LOW,.PASS,.good{background:#0b2e18;color:#4ade80}
+  ul.f{list-style:none;padding:0;margin:10px 0 0}
+  ul.f li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:#0e0e11;border-radius:0 8px 8px 0;font-size:14px}
+  ul.f li b{font-family:var(--mono);color:var(--muted);margin-right:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-all}
+  td:first-child{color:var(--muted);white-space:nowrap;word-break:normal;width:1%}
+  pre{background:#0e0e11;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px var(--mono)}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted);cursor:pointer}
+  .drop.over{border-color:var(--red);color:var(--text)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .about{margin-top:28px;color:var(--muted);font-size:15px}
+  .about h2{color:var(--text);font-size:20px;margin-top:26px}
+  .about h3{color:var(--text);font-size:16px;margin:18px 0 4px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Cyber</span>Check</h1>
+  <p>Free, open-source cybersecurity toolkit for everyone. Check leaked passwords, spot phishing links, verify downloads and catch spoofed emails — everything runs inside your browser.</p>
+  <div class="badges"><span class="badge">100% client-side</span><span class="badge">No login · No tracking</span><span class="badge">MIT licensed</span><a class="badge" href="https://github.com/unixdroidp/CyberCheck">★ Star on GitHub</a></div>
+</header>
+
+<main>
+  <nav role="tablist" aria-label="Tools">
+    <button role="tab" data-t="pw" aria-selected="true">🔑 Password check</button>
+    <button role="tab" data-t="url" aria-selected="false">🎣 Phishing link scan</button>
+    <button role="tab" data-t="file" aria-selected="false">📦 File hash verify</button>
+    <button role="tab" data-t="id" aria-selected="false">#️⃣ Hash identifier</button>
+    <button role="tab" data-t="mail" aria-selected="false">✉️ Email headers</button>
+    <button role="tab" data-t="web" aria-selected="false">🌐 Website headers</button>
+  </nav>
+
+  <section class="tool active" id="pw">
+    <h2>Password strength & data breach checker</h2>
+    <p class="lead">See how strong your password is and whether it appeared in a known data breach. Your password never leaves your device — only the first 5 characters of its SHA-1 hash are sent to Have I Been Pwned (k-anonymity).</p>
+    <label for="pwIn">Password</label>
+    <div class="row"><input id="pwIn" type="password" autocomplete="off" placeholder="Type a password to test" style="flex:1"><button class="btn ghost" id="pwShow" style="margin:0">Show</button></div>
+    <button class="btn" id="pwBreach">Check data breaches</button>
+    <div class="out" id="pwOut"></div>
+  </section>
+
+  <section class="tool" id="url">
+    <h2>Phishing & scam link scanner</h2>
+    <p class="lead">Paste a suspicious link from SMS, WhatsApp or email. CyberCheck looks for 15+ phishing signs (fake brand domains, look-alike letters, IP addresses, shorteners, risky TLDs, APK downloads). The link is never opened.</p>
+    <label for="urlIn">Link (one per line)</label>
+    <textarea id="urlIn" style="min-height:90px" placeholder="http://sbi-kyc-update.netlify.app/login"></textarea>
+    <button class="btn" id="urlGo">Scan link</button>
+    <div class="out" id="urlOut"></div>
+  </section>
+
+  <section class="tool" id="file">
+    <h2>File checksum (SHA-256) verifier</h2>
+    <p class="lead">Downloaded an ISO, APK or installer? Compare its hash with the one on the official site to make sure it is genuine and not tampered with. The file is hashed locally — it is not uploaded.</p>
+    <div class="drop" id="drop" tabindex="0">Drop a file here or click to choose<input type="file" id="fileIn" hidden></div>
+    <label for="expIn">Expected checksum (optional)</label>
+    <input id="expIn" type="text" placeholder="Paste SHA-1 / SHA-256 / SHA-384 / SHA-512 from the official website">
+    <div class="out" id="fileOut"></div>
+  </section>
+
+  <section class="tool" id="id">
+    <h2>Hash type identifier</h2>
+    <p class="lead">Found a hash in a CTF, a database dump or /etc/shadow? Identify whether it is MD5, NTLM, SHA-1, SHA-256, SHA-512, bcrypt, Argon2 or a Linux crypt format.</p>
+    <label for="idIn">Hash (one per line)</label>
+    <textarea id="idIn" style="min-height:90px" placeholder="5f4dcc3b5aa765d61d8327deb882cf99"></textarea>
+    <button class="btn" id="idGo">Identify</button>
+    <div class="out" id="idOut"></div>
+  </section>
+
+  <section class="tool" id="mail">
+    <h2>Email header analyzer (SPF, DKIM, DMARC)</h2>
+    <p class="lead">Paste the full headers of a suspicious email (Gmail: ⋮ → <i>Show original</i>; Outlook: <i>View message source</i>). CyberCheck checks SPF/DKIM/DMARC, mismatched Reply-To and Return-Path, fake brand display names and the originating IP.</p>
+    <label for="mailIn">Raw email headers</label>
+    <textarea id="mailIn" placeholder="Received: from ...&#10;Authentication-Results: ... spf=pass ... dkim=pass ... dmarc=pass&#10;From: ..."></textarea>
+    <button class="btn" id="mailGo">Analyze headers</button>
+    <div class="out" id="mailOut"></div>
+  </section>
+
+  <section class="tool" id="web">
+    <h2>Website security header & SSL checker</h2>
+    <p class="lead">Browsers block web pages from reading other sites' headers, so this check runs from the free command-line version. It grades HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, cookie flags, version leaks and SSL/TLS certificate expiry.</p>
+<pre>git clone https://github.com/unixdroidp/CyberCheck.git
+cd CyberCheck
+python3 cybercheck.py headers yourwebsite.com</pre>
+    <p class="note">Works on Linux, Kali, macOS, Windows and Android (Termux). Python 3.8+ only — no pip install.</p>
+  </section>
+
+  <div class="about">
+    <h2>What is CyberCheck?</h2>
+    <p>CyberCheck is a free and open-source cybersecurity toolkit made by <a href="https://unixdroid.com">UnixDroid</a> for students, families, small businesses and security learners. It brings six everyday security checks into one place: a password breach checker, a phishing link scanner, a file hash verifier, a hash identifier, an email header analyzer and a website security header checker. Use it in the browser, or clone it from GitHub and run it from the terminal.</p>
+    <h3>Is it safe to type my password here?</h3>
+    <p>Yes. Strength is calculated on your device. For the breach check, the password is converted to a SHA-1 hash and only the first 5 characters are sent to the Have I Been Pwned range API, so nobody — not even us — can see the real password.</p>
+    <h3>Can a phishing link scanner be 100% accurate?</h3>
+    <p>No tool can. CyberCheck uses heuristics that catch the most common Indian and global scam patterns (fake KYC, bank, UPI and delivery links). If a link asks for your OTP, PIN or password, treat it as a scam — open the official app or type the website yourself.</p>
+    <h3>Can I use or modify the code?</h3>
+    <p>Yes. CyberCheck is MIT licensed. Fork it, clone it, add features and send a pull request on <a href="https://github.com/unixdroidp/CyberCheck">GitHub</a>.</p>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/unixdroidp">Pushpendra Vishwakarma</a> · <a href="https://unixdroid.com">UnixDroid</a> ·
+  <a href="https://instagram.com/unixdroid.in">Instagram</a> · <a href="https://www.youtube.com/c/unixdroid">YouTube</a><br>
+  For education and self-defence. Only test systems you own or have permission to test.
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("section.tool").forEach(s => s.classList.toggle("active", s.id === b.dataset.t));
+  history.replaceState(null, "", "#" + b.dataset.t);
+}));
+const startTab = location.hash.slice(1);
+if (startTab) document.querySelector(`nav button[data-t="${startTab}"]`)?.click();
+
+/* ---------- password ---------- */
+const COMMON = new Set("password 123456 12345678 123456789 1234567890 qwerty qwerty123 abc123 111111 000000 123123 admin admin123 root toor letmein welcome iloveyou monkey dragon football cricket sunshine princess passw0rd p@ssw0rd india india123 master shadow superman baseball trustno1 login starwars hello freedom whatever qazwsx zaq12wsx pass test guest default".split(" "));
+const SEQS = ["abcdefghijklmnopqrstuvwxyz","0123456789","qwertyuiop","asdfghjkl","zxcvbnm"];
+function hasSeq(pw, n = 4) {
+  const low = pw.toLowerCase();
+  return SEQS.some(seq => [seq, [...seq].reverse().join("")].some(s => {
+    for (let i = 0; i + n <= s.length; i++) if (low.includes(s.slice(i, i + n))) return true;
+    return false; }));
+}
+function humanTime(sec) {
+  if (sec < 1) return "instantly";
+  const units = [["centuries",3.156e9],["years",3.156e7],["days",86400],["hours",3600],["minutes",60],["seconds",1]];
+  for (const [u, s] of units) if (sec >= s) { const v = sec / s; return (u === "centuries" && v > 1e6) ? "millions of years+" : Math.round(v).toLocaleString() + " " + u; }
+  return "instantly";
+}
+function strength(pw) {
+  let pool = 0;
+  if (/[a-z]/.test(pw)) pool += 26; if (/[A-Z]/.test(pw)) pool += 26;
+  if (/\d/.test(pw)) pool += 10; if (/[^A-Za-z0-9]/.test(pw)) pool += 33;
+  let e = pool ? pw.length * Math.log2(pool) : 0; const tips = [];
+  const base = pw.toLowerCase().replace(/[\d!@#$%^&*.]+$/, "");
+  if (COMMON.has(pw.toLowerCase()) || COMMON.has(base)) { tips.push("Very common password (or common word + numbers). Attackers try these first."); e = Math.min(e, 10); }
+  if (/^[A-Za-z][a-z]+[^A-Za-z0-9]?\d{1,4}[^A-Za-z0-9]?$/.test(pw) || /^\d{1,4}[^A-Za-z0-9]?[A-Za-z][a-z]+[^A-Za-z0-9]?$/.test(pw)) { tips.push("Name/word + number pattern (like Rahul@1998) — cracking tools try these in minutes."); e = Math.min(e, 30); }
+  if (pw.length < 12) tips.push("Use at least 12 characters — 16+ is much better.");
+  if (/(.)\1{2,}/.test(pw)) { tips.push("Avoid repeated characters like 'aaa' or '111'."); e -= 10; }
+  if (hasSeq(pw)) { tips.push("Avoid sequences like 'abcd', '1234', 'qwerty'."); e -= 15; }
+  if (/(19|20)\d{2}/.test(pw)) { tips.push("Avoid years and dates (birthdays are easy to guess)."); e -= 8; }
+  if (pool && pool <= 36) tips.push("Mix UPPER, lower, numbers and symbols — or use a long passphrase of 4+ random words.");
+  e = Math.max(e, 0);
+  const score = e < 28 ? 0 : e < 36 ? 1 : e < 60 ? 2 : e < 80 ? 3 : 4;
+  return { e, score, label: ["Very weak","Weak","Fair","Strong","Very strong"][score], crack: humanTime(2 ** e / 2 / 1e10), tips };
+}
+let breachHtml = "";
+function renderPw() {
+  const pw = $("pwIn").value;
+  if (!pw) { $("pwOut").innerHTML = ""; return; }
+  const r = strength(pw), col = ["#ef4444","#f97316","#f5b70a","#22c55e","#16a34a"][r.score];
+  $("pwOut").innerHTML = `<div class="meter"><i style="width:${(r.score + 1) * 20}%;background:${col}"></i></div>
+    <table><tr><td>Strength</td><td><b style="color:${col}">${r.label}</b> (${r.score}/4, ~${r.e.toFixed(0)} bits)</td></tr>
+    <tr><td>Length</td><td>${pw.length} characters</td></tr>
+    <tr><td>Offline crack time</td><td>${r.crack} <span class="note">(at 10 billion guesses/sec)</span></td></tr></table>
+    ${breachHtml}
+    <ul class="f">${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    <p class="note">Tip: use a password manager and turn on 2FA for email, banking and social accounts.</p>`;
+}
+$("pwIn").addEventListener("input", () => { breachHtml = ""; renderPw(); });
+$("pwShow").addEventListener("click", () => { const i = $("pwIn"); i.type = i.type === "password" ? "text" : "password"; $("pwShow").textContent = i.type === "password" ? "Show" : "Hide"; });
+async function sha(algo, data) { return [...new Uint8Array(await crypto.subtle.digest(algo, data))].map(b => b.toString(16).padStart(2, "0")).join(""); }
+$("pwBreach").addEventListener("click", async () => {
+  const pw = $("pwIn").value; if (!pw) return;
+  breachHtml = `<p class="note">Checking Have I Been Pwned…</p>`; renderPw();
+  try {
+    const h = (await sha("SHA-1", new TextEncoder().encode(pw))).toUpperCase();
+    const res = await fetch("https://api.pwnedpasswords.com/range/" + h.slice(0, 5), { headers: { "Add-Padding": "true" } });
+    const txt = await res.text();
+    const line = txt.split("\n").find(l => l.split(":")[0] === h.slice(5));
+    const n = line ? parseInt(line.split(":")[1], 10) : 0;
+    breachHtml = n ? `<p><span class="pill bad">LEAKED</span> Found in <b>${n.toLocaleString()}</b> breached passwords. Do not use it anywhere — change it now.</p>`
+                   : `<p><span class="pill good">NOT FOUND</span> Not seen in known data breaches.</p>`;
+  } catch (err) { breachHtml = `<p><span class="pill mid">ERROR</span> Could not reach Have I Been Pwned. Check your connection.</p>`; }
+  renderPw();
+});
+
+/* ---------- phishing URL scanner (mirrors cybercheck.py) ---------- */
+const SHORT = new Set("bit.ly tinyurl.com t.co goo.gl is.gd cutt.ly rb.gy ow.ly shorturl.at tiny.cc buff.ly rebrand.ly s.id v.gd t.ly shorturl.gg".split(" "));
+const BADTLD = new Set("zip mov xyz top tk ml ga cf gq click country work rest fit support icu cam buzz monster cyou sbs cfd quest lol bond online site live shop".split(" "));
+const BRANDS = new Set("paypal apple icloud google gmail microsoft outlook office365 amazon netflix facebook instagram whatsapp telegram linkedin sbi onlinesbi hdfc hdfcbank icici icicibank axisbank kotak paytm phonepe gpay flipkart myntra airtel jio irctc uidai aadhaar incometax epfo npci bhim coinbase binance metamask".split(" "));
+const OFFICIAL = new Set("microsoftonline googleusercontent googleapis gstatic facebookmail amazonaws amazonpay whatsappbrand paypalobjects icloud-content linkedinmobileapp flipkartwholesale sbicard hdfcsec icicidirect".split(" "));
+const KEYW = "login log-in signin sign-in verify verification update secure account kyc banking confirm password wallet reward free gift otp refund unlock suspended bonus claim lucky prize".split(" ");
+const MULTI = new Set("co.in net.in org.in gov.in ac.in edu.in res.in co.uk org.uk ac.uk gov.uk com.au net.au org.au co.jp com.br com.sg com.my co.za com.pk com.bd github.io netlify.app vercel.app web.app firebaseapp.com herokuapp.com pages.dev blogspot.com 000webhostapp.com".split(" "));
+const FREEH = "github.io netlify.app vercel.app web.app firebaseapp.com herokuapp.com pages.dev 000webhostapp.com weebly.com wixsite.com glitch.me repl.co ngrok.io ngrok-free.app trycloudflare.com".split(" ");
+function regDomain(host) { const p = host.replace(/\.$/, "").split("."); return (p.length >= 3 && MULTI.has(p.slice(-2).join("."))) ? p.slice(-3).join(".") : p.slice(-2).join("."); }
+function rawHost(raw) { const m = raw.match(/^[a-z][a-z0-9+.-]*:\/\/(?:[^@\/?#]*@)?(\[[^\]]+\]|[^\/:?#]+)/i); return m ? m[1].toLowerCase() : ""; }
+function analyzeUrl(raw) {
+  raw = raw.trim(); let url = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "https://" + raw;
+  const F = [], add = (p, r) => F.push({ p, r });
+  let u; try { u = new URL(url); } catch { return { raw, score: 0, risk: "?", F: [{ p: 0, r: "Not a valid URL." }] }; }
+  const host = u.hostname.toLowerCase(), shown = rawHost(url) || host;
+  if (u.protocol === "http:") add(10, "Not using HTTPS — data is sent unencrypted.");
+  const isIP = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
+  if (isIP) add(30, "Uses a raw IP address instead of a domain name.");
+  if (u.username || u.password || /^[a-z]+:\/\/[^\/]*@/i.test(url)) add(30, "Contains '@' in the address — the real site is the part AFTER the '@'.");
+  if (host.includes("xn--")) add(25, "Punycode domain (xn--) — may imitate a real brand using look-alike letters.");
+  if (/[^\x00-\x7f]/.test(raw)) add(20, "Contains non-English (Unicode) characters — possible look-alike (homograph) trick.");
+  if (u.port && !["80", "443"].includes(u.port)) add(10, `Uses an unusual port (${u.port}).`);
+  if (host && !isIP) {
+    const reg = regDomain(host), tld = host.split(".").pop(), labels = host.split(".");
+    if (BADTLD.has(tld)) add(15, `Domain ends in '.${tld}', a TLD often abused by scammers.`);
+    if (SHORT.has(reg) || SHORT.has(host)) add(15, "URL shortener — hides the real destination. Expand it before clicking.");
+    if (FREEH.some(h => host === h || host.endsWith("." + h))) add(15, "Hosted on a free hosting/tunnel service — real banks and brands don't use these for login.");
+    if (labels.length - reg.split(".").length >= 3) add(10, "Too many sub-domains — used to push the real domain out of view.");
+    if ((host.match(/-/g) || []).length >= 3) add(10, "Many hyphens in the domain (e.g. secure-login-verify-bank).");
+    const rl = reg.split(".")[0], tokens = host.split(/[.\-_]/);
+    if (!BRANDS.has(rl) && !OFFICIAL.has(rl)) {
+      const hit = [...BRANDS].find(b => tokens.some(t => t === b || t.startsWith(b)));
+      if (hit) add(30, `Mentions brand '${hit}' but the real domain is '${reg}' — classic impersonation.`);
+    }
+    const norm = rl.replace(/0/g, "o").replace(/1/g, "l").replace(/3/g, "e");
+    if (/\d/.test(rl) && /[a-z]/.test(rl) && [...BRANDS].some(b => norm.includes(b))) add(25, `Digits swapped for letters in '${rl}' (e.g. paypa1, g00gle).`);
+  }
+  const full = url.toLowerCase(), kw = [...new Set(KEYW.filter(k => full.includes(k)))].sort();
+  if (kw.length) add(Math.min(5 * kw.length, 15), "Urgency / login words in the link: " + kw.slice(0, 5).join(", ") + ".");
+  if (url.length > 100) add(5, `Very long URL (${url.length} chars).`);
+  if (/[?&](url|redirect|next|goto|target|dest|continue)=https?/.test(full) || u.pathname.includes("//")) add(10, "Contains a redirect to another site.");
+  if (/\.(exe|apk|scr|bat|msi|js|vbs|jar|zip|rar|iso)$/.test(u.pathname.toLowerCase())) add(20, "Link downloads an executable/archive file (.apk, .exe, .zip …).");
+  const score = Math.min(F.reduce((a, f) => a + f.p, 0), 100);
+  return { raw, host: shown, score, risk: score >= 50 ? "HIGH" : score >= 25 ? "MEDIUM" : "LOW", F };
+}
+$("urlGo").addEventListener("click", () => {
+  const urls = $("urlIn").value.split(/\s+/).filter(Boolean);
+  $("urlOut").innerHTML = urls.map(x => { const r = analyzeUrl(x); return `
+    <div style="margin-bottom:18px"><div style="word-break:break-all"><span class="pill ${r.risk}">${r.risk} RISK · ${r.score}/100</span> <code>${esc(r.raw)}</code></div>
+    <ul class="f">${r.F.length ? r.F.map(f => `<li><b>+${f.p}</b>${esc(f.r)}</li>`).join("") : "<li>No common phishing signs found. Still be careful with links you did not expect.</li>"}</ul></div>`; }).join("")
+    + `<p class="note">Heuristic check only. Never share OTP, UPI PIN or passwords through a link — open the official app instead.</p>`;
+});
+
+/* ---------- file hash ---------- */
+const drop = $("drop"), fileIn = $("fileIn");
+drop.addEventListener("click", () => fileIn.click());
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") fileIn.click(); });
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && hashFile(e.dataTransfer.files[0]));
+fileIn.addEventListener("change", () => fileIn.files[0] && hashFile(fileIn.files[0]));
+$("expIn").addEventListener("input", () => lastHashes && showHashes());
+let lastHashes = null, lastFile = null;
+async function hashFile(f) {
+  if (f.size > 2 * 1024 ** 3) { $("fileOut").innerHTML = `<p><span class="pill mid">TOO BIG</span> Files over 2 GB: use <code>python3 cybercheck.py hash file.iso</code>.</p>`; return; }
+  $("fileOut").innerHTML = `<p class="note">Hashing ${esc(f.name)} locally…</p>`;
+  const buf = await f.arrayBuffer();
+  lastHashes = {}; lastFile = f;
+  for (const a of ["SHA-1", "SHA-256", "SHA-384", "SHA-512"]) lastHashes[a] = await sha(a, buf);
+  showHashes();
+}
+function showHashes() {
+  const exp = $("expIn").value.trim().toLowerCase();
+  const match = exp && Object.entries(lastHashes).find(([, d]) => d === exp);
+  $("fileOut").innerHTML = `<table><tr><td>File</td><td>${esc(lastFile.name)} (${lastFile.size.toLocaleString()} bytes)</td></tr>
+    ${Object.entries(lastHashes).map(([a, d]) => `<tr><td>${a}</td><td><code>${d}</code></td></tr>`).join("")}</table>
+    ${exp ? (match ? `<p><span class="pill good">VERIFIED</span> Matches the expected ${match[0]} checksum. File is genuine.</p>`
+                   : `<p><span class="pill bad">MISMATCH</span> Does not match. The file may be corrupted or tampered — do not install it.</p>`) : ""}
+    <p class="note">Need MD5? Run <code>python3 cybercheck.py hash yourfile</code>.</p>`;
+}
+
+/* ---------- hash identifier ---------- */
+const HP = [[/^\$2[abxy]\$\d{2}\$[.\/A-Za-z0-9]{53}$/, ["bcrypt"]], [/^\$argon2(id|i|d)\$/, ["Argon2"]], [/^\$y\$/, ["yescrypt (modern Linux /etc/shadow)"]],
+  [/^\$6\$/, ["SHA-512 crypt (Linux /etc/shadow)"]], [/^\$5\$/, ["SHA-256 crypt (Linux /etc/shadow)"]], [/^\$1\$/, ["MD5 crypt (old Linux/Cisco)"]],
+  [/^\$apr1\$/, ["Apache MD5 (htpasswd)"]], [/^pbkdf2_sha256\$/, ["Django PBKDF2-SHA256"]], [/^\*[a-f0-9]{40}$/i, ["MySQL 4.1+ (SHA-1 x2)"]],
+  [/^[a-f0-9]{32}$/i, ["MD5", "NTLM", "MD4"]], [/^[a-f0-9]{40}$/i, ["SHA-1", "RIPEMD-160"]], [/^[a-f0-9]{56}$/i, ["SHA-224", "SHA3-224"]],
+  [/^[a-f0-9]{64}$/i, ["SHA-256", "SHA3-256", "BLAKE2s"]], [/^[a-f0-9]{96}$/i, ["SHA-384", "SHA3-384"]],
+  [/^[a-f0-9]{128}$/i, ["SHA-512", "SHA3-512", "BLAKE2b", "Whirlpool"]], [/^[a-f0-9]{8}$/i, ["CRC32", "Adler-32"]], [/^[a-f0-9]{16}$/i, ["MySQL < 4.1", "Half MD5"]]];
+$("idGo").addEventListener("click", () => {
+  const hs = $("idIn").value.split("\n").map(s => s.trim()).filter(Boolean);
+  $("idOut").innerHTML = `<table>${hs.map(h => { const m = HP.find(([re]) => re.test(h));
+    return `<tr><td><code>${esc(h.length > 40 ? h.slice(0, 40) + "…" : h)}</code></td><td>${m ? m[1].join(", ") : "Unknown format"}</td></tr>`; }).join("")}</table>`;
+});
+
+/* ---------- email header analyzer ---------- */
+const INTERNAL = [/^10\./, /^172\.(1[6-9]|2\d|3[01])\./, /^192\.168\./, /^127\./, /^169\.254\./, /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./];
+function parseHeaders(raw) {
+  const head = raw.replace(/\r\n/g, "\n").split(/\n\n/)[0].replace(/\n[ \t]+/g, " ");
+  const H = {};
+  for (const line of head.split("\n")) { const i = line.indexOf(":"); if (i > 0) { const k = line.slice(0, i).trim().toLowerCase(); (H[k] = H[k] || []).push(line.slice(i + 1).trim()); } }
+  return H;
+}
+const dom = a => ((a || "").match(/@([A-Za-z0-9.-]+)/) || [, ""])[1].toLowerCase().replace(/\.$/, "");
+function analyzeMail(raw) {
+  const H = parseHeaders(raw), g = k => (H[k] || [""])[0];
+  const auth = (H["authentication-results"] || []).concat(H["arc-authentication-results"] || []).join(" ");
+  const res = {};
+  for (const m of ["spf", "dkim", "dmarc"]) { const x = auth.match(new RegExp("\\b" + m + "=(\\w+)", "i")); res[m] = x ? x[1].toLowerCase() : "none"; }
+  if (res.spf === "none" && g("received-spf")) res.spf = g("received-spf").split(/\s/)[0].toLowerCase();
+  const rec = H["received"] || [], ips = [];
+  rec.forEach(h => (h.match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g) || []).forEach(ip => { if (!INTERNAL.some(re => re.test(ip))) ips.push(ip); }));
+  const flags = [], frm = g("from"), fd = dom(frm), rpd = dom(g("return-path")), rtd = dom(g("reply-to"));
+  for (const [m, v] of Object.entries(res)) {
+    if (["fail", "softfail", "permerror"].includes(v)) flags.push(["HIGH", `${m.toUpperCase()} = ${v} — sender may be forged.`]);
+    else if (["none", "neutral", "temperror"].includes(v)) flags.push(["MEDIUM", `${m.toUpperCase()} result is '${v}' — not verified.`]);
+  }
+  if (fd && rtd && regDomain(fd) !== regDomain(rtd)) flags.push(["HIGH", `Reply-To (${rtd}) differs from From (${fd}) — replies go to someone else.`]);
+  if (fd && rpd && regDomain(fd) !== regDomain(rpd)) flags.push(["MEDIUM", `Return-Path (${rpd}) differs from From (${fd}).`]);
+  const nameTok = (frm.split("<")[0].toLowerCase().match(/[a-z0-9]+/g) || []);
+  const fl = fd ? regDomain(fd).split(".")[0] : "";
+  const hit = (BRANDS.has(fl) || OFFICIAL.has(fl)) ? null : [...BRANDS].find(b => nameTok.includes(b));
+  if (hit) flags.push(["HIGH", `Display name mentions '${hit}' but the address is @${fd}.`]);
+  const risk = flags.some(f => f[0] === "HIGH") ? "HIGH" : flags.length ? "MEDIUM" : "LOW";
+  return { frm, rt: g("reply-to"), rp: g("return-path"), subj: g("subject"), date: g("date"), res, hops: rec.length, ip: ips.pop(), flags, risk };
+}
+$("mailGo").addEventListener("click", () => {
+  const raw = $("mailIn").value; if (!raw.trim()) return;
+  const r = analyzeMail(raw), pc = v => v === "pass" ? "good" : ["fail", "softfail"].includes(v) ? "bad" : "mid";
+  $("mailOut").innerHTML = `<p><span class="pill ${r.risk}">${r.risk} RISK</span></p><table>
+    ${[["From", r.frm], ["Reply-To", r.rt], ["Return-Path", r.rp], ["Subject", r.subj], ["Date", r.date]].filter(x => x[1]).map(([k, v]) => `<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("")}
+    <tr><td>Authentication</td><td>${Object.entries(r.res).map(([m, v]) => `<span class="pill ${pc(v)}">${m.toUpperCase()} ${v}</span>`).join(" ")}</td></tr>
+    <tr><td>Hops / origin IP</td><td>${r.hops} hops · ${r.ip ? `<a href="https://www.abuseipdb.com/check/${encodeURIComponent(r.ip)}" rel="noopener" target="_blank">${esc(r.ip)}</a>` : "unknown"}</td></tr></table>
+    <ul class="f">${r.flags.map(([l, t]) => `<li><span class="pill ${l}">${l}</span> ${esc(t)}</li>`).join("") || "<li>No spoofing signs found in the headers.</li>"}</ul>`;
+});
+</script>
+</body>
+</html>

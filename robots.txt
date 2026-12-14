@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://unixdroidp.github.io/CyberCheck/sitemap.xml
